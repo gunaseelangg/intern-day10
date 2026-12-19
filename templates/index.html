@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALMNIKA</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="#home" class="brand" id="brandLink">ALMNIKA</a>
+        <nav class="nav" aria-label="Primary navigation">
+          <button type="button" class="nav-link is-active" id="navHome">Home</button>
+          <span class="nav-sep" aria-hidden="true">|</span>
+          <button type="button" class="nav-link" id="navAbout">About</button>
+          <span class="nav-sep" aria-hidden="true">|</span>
+          <button type="button" class="nav-link" id="navNewChat">New Chat</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main" id="homeView">
+      <div class="chat-scroll" id="chatScroll">
+        <div class="container">
+          <section class="welcome" id="welcomeSection" aria-label="Welcome">
+            <p class="welcome-name">ALMNIKA</p>
+            <h1 class="welcome-title">Hello! How can I help you?</h1>
+            <p class="welcome-subtitle">
+              I'm here to answer questions about Guna's education, skills, projects and experience.
+            </p>
+            <div class="suggestions" role="group" aria-label="Suggested questions">
+              <button type="button" class="suggestion-link" data-label="About Guna" data-query="Introduce yourself">About Guna</button>
+              <button type="button" class="suggestion-link" data-label="Education" data-query="What is your educational background?">Education</button>
+              <button type="button" class="suggestion-link" data-label="Technical Skills" data-query="What are your technical skills?">Technical Skills</button>
+              <button type="button" class="suggestion-link" data-label="Projects" data-query="Tell me about your projects">Projects</button>
+            </div>
+          </section>
+
+          <section class="messages" id="messages" aria-live="polite" aria-label="Conversation" hidden></section>
+        </div>
+      </div>
+
+      <div class="composer-wrap">
+        <div class="container">
+          <form class="composer" id="chatForm" autocomplete="off">
+            <label for="messageInput" class="sr-only">Message</label>
+            <textarea
+              id="messageInput"
+              class="composer-input"
+              rows="1"
+              placeholder="Type your message..."
+              aria-label="Type your message"
+            ></textarea>
+            <button type="submit" class="send-btn" id="sendBtn" aria-label="Send message" title="Send">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="19" x2="12" y2="5"></line>
+                <polyline points="5 12 12 5 19 12"></polyline>
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <main class="main about-main" id="aboutView" hidden>
+      <div class="container about-container">
+        <section class="about-section">
+          <h1 class="about-heading">About ALMNIKA</h1>
+          <p class="about-text">
+            ALMNIKA is a personal resume chatbot for <strong>{{ resume.profile.name }}</strong>,
+            a {{ resume.profile.role }} based in {{ resume.profile.location }}.
+          </p>
+          <p class="about-text">
+            It answers questions using local Python fuzzy matching against
+            <code>resume_data.json</code> and <code>question_answers.xlsx</code>.
+            No external APIs, AI/ML models, or embeddings are used.
+          </p>
+        </section>
+
+        <section class="about-section">
+          <h2 class="about-subheading">Education</h2>
+          <ul class="about-list">
+            {% for item in resume.education %}
+            <li>
+              <span class="item-primary">{{ item.institution }}</span>
+              <span class="item-meta">
+                {% if item.degree %}{{ item.degree }}{% elif item.qualification %}{{ item.qualification }}{% endif %}
+                {% if item.year %} &middot; {{ item.year }}{% endif %}
+                {% if item.cgpa %} &middot; CGPA {{ item.cgpa }}{% endif %}
+                {% if item.marks %} &middot; {{ item.marks }} ({{ item.percentage }}){% endif %}
+              </span>
+            </li>
+            {% endfor %}
+          </ul>
+        </section>
+
+        <section class="about-section">
+          <h2 class="about-subheading">Technical Skills</h2>
+          <ul class="about-list">
+            <li><span class="item-primary">Languages:</span> {{ resume.technical_skills.languages | join(', ') }}</li>
+            <li><span class="item-primary">Technologies &amp; Frameworks:</span> {{ resume.technical_skills.technologies_frameworks | join(', ') }}</li>
+            <li><span class="item-primary">Developer Tools:</span> {{ resume.technical_skills.developer_tools | join(', ') }}</li>
+            <li><span class="item-primary">Database:</span> {{ resume.technical_skills.database | join(', ') }}</li>
+          </ul>
+        </section>
+
+        <section class="about-section">
+          <h2 class="about-subheading">Projects</h2>
+          <ul class="about-list">
+            {% for project in resume.projects %}
+            <li>
+              <span class="item-primary">{{ project.name }}</span>
+              <span class="item-meta">{{ project.type }} &middot; {{ project.technologies | join(', ') }}</span>
+              <span class="item-desc">{{ project.description }}</span>
+            </li>
+            {% endfor %}
+          </ul>
+        </section>
+
+        {% if resume.extracurricular %}
+        <section class="about-section">
+          <h2 class="about-subheading">Activities</h2>
+          <ul class="about-list">
+            {% for activity in resume.extracurricular %}
+            <li>
+              <span class="item-primary">{{ activity.name }}</span>
+              <span class="item-desc">{{ activity.details }}</span>
+            </li>
+            {% endfor %}
+          </ul>
+        </section>
+        {% endif %}
+
+        <p class="about-back">
+          <button type="button" class="text-link" id="backToChatBtn">Return to chat</button>
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

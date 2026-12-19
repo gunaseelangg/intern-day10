@@ -1,0 +1,77 @@
+{
+    "profile": {
+        "name": "Gunaseelan G",
+        "location": "Tiruppur, Tamil Nadu",
+        "role": "Third-year B.E. Computer Science and Engineering student"
+    },
+    "education": [
+        {
+            "institution": "Kathir College of Engineering",
+            "degree": "B.E. Computer Science and Engineering",
+            "year": "Expected graduation 2028",
+            "cgpa": "8.17"
+        },
+        {
+            "institution": "KSC Government Higher Secondary School, Tiruppur",
+            "qualification": "Higher Secondary (12th)",
+            "marks": "467/600",
+            "percentage": "77.83%"
+        },
+        {
+            "institution": "GHS, Sarkar Periyapalayam",
+            "qualification": "SSLC (10th)",
+            "marks": "386/500",
+            "percentage": "77.20%"
+        }
+    ],
+    "coursework": [
+        "Computer Networks (CN)",
+        "Database Management Systems (DBMS)",
+        "Object-Oriented Programming (OOP)",
+        "Data Structures (DS)"
+    ],
+    "technical_skills": {
+        "languages": [
+            "Python",
+            "C",
+            "JavaScript"
+        ],
+        "developer_tools": [
+            "Antigravity",
+            "Git",
+            "GitHub"
+        ],
+        "technologies_frameworks": [
+            "HTML",
+            "CSS",
+            "React.js",
+            "Node.js",
+            "Bootstrap"
+        ],
+        "database": [
+            "Firebase"
+        ]
+    },
+    "projects": [
+        {
+            "name": "Cognilearn AI",
+            "type": "Inclusive Learning Platform",
+            "technologies": [
+                "HTML",
+                "CSS",
+                "JavaScript",
+                "React.js",
+                "Node.js"
+            ],
+            "description": "Developed accessibility features for students with hearing and speech disabilities to support inclusive learning."
+        }
+    ],
+    "internship": "No internship experience provided in the resume.",
+    "extracurricular": [
+        {
+            "name": "Smart India Hackathon (SIH)",
+            "details": "Participated in SIH as part of the Cognilearn AI inclusive learning project."
+        }
+    ],
+    "certifications": "No certification details provided in the resume."
+}
