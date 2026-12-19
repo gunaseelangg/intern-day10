@@ -1,37 +1,74 @@
-GUNASEELAN RESUME QUESTION-ANSWER CHATBOT
+# ALMNIKA – Personal Chatbot
 
-Created from the uploaded resume.
+## About the Project
 
-Files:
-- terminal_chatbot.py
-- resume_data.json
-- question_answers.xlsx
-- requirements.txt
+ALMNIKA is a Python-based personal chatbot that answers questions about Gunaseelan's profile, education, technical skills, projects, and achievements.
 
-Google Colab:
-1. Upload this ZIP using files.upload().
-2. Extract it.
-3. Run the cells below.
+The chatbot uses predefined personal information stored in JSON and question-answer pairs stored in an Excel file.
 
-Cell 1:
-from google.colab import files
-import zipfile, os
-uploaded = files.upload()
-zip_name = next(f for f in uploaded if f.lower().endswith(".zip"))
-folder = "/content/Gunaseelan_Resume_QA_Chatbot"
-os.makedirs(folder, exist_ok=True)
-with zipfile.ZipFile("/content/" + zip_name) as z:
-    z.extractall(folder)
+## Features
 
-Cell 2:
-!pip -q install openpyxl
+- Answers questions about personal information.
+- Provides education and academic details.
+- Explains technical skills and projects.
+- Supports different phrasings of similar questions.
+- Uses fuzzy matching to find the most relevant question.
+- Simple terminal-based interface.
 
-Cell 3:
-%cd /content/Gunaseelan_Resume_QA_Chatbot
-!python terminal_chatbot.py
+## Technologies Used
 
-To teach more question phrasings, add rows in question_answers.xlsx.
-Use the same Data_Path for questions that should return the same JSON value.
-Answers are fetched from resume_data.json, not copied from the Excel answer column.
+- Python
+- JSON
+- Excel
+- OpenPyXL
+- Difflib
 
-This chatbot uses Python fuzzy string matching and does not use an AI/ML model or external API.
+## Project Structure
+
+```text
+gunagpt/
+│
+├── terminal_chatbot.py
+├── resume_data.json
+├── question_answers.xlsx
+├── requirements.txt
+└── README.md
+```
+
+## Installation
+
+1. Install Python 3.11 or later.
+2. Open PowerShell in the project folder.
+3. Install the required packages:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+## Run the Project
+
+Execute the following command:
+
+```bash
+python terminal_chatbot.py
+```
+
+## How It Works
+
+1. The user enters a question.
+2. The chatbot preprocesses and normalizes the question.
+3. It compares the question with predefined questions using text similarity and keyword matching.
+4. It retrieves the corresponding answer from the Excel file or personal JSON data.
+5. The answer is displayed in the terminal.
+
+## Important Note
+
+This project does not use external APIs, LLMs, AI/ML models, or embedding models. It works using Python logic and locally stored data.
+
+## Author
+
+**Gunaseelan G**
+
+B.E. Computer Science and Engineering Student
+
+Tiruppur, Tamil Nadu, India
